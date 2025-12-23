@@ -9,6 +9,7 @@
 - **Redundant Calculations**: Repeatedly calculating the same sums
 - **No Performance Monitoring**: No way to measure execution time
 - **Poor Documentation**: Minimal code comments and explanation
+- **Integer Overflow Risk**: `int` overflows for typical inputs (e.g. `n=10000`)
 
 #### **Optimization Improvements:**
 
@@ -19,6 +20,7 @@
 | **Code Documentation** | Minimal | Comprehensive | **Excellent** |
 | **Performance Monitoring** | None | Built-in benchmarking | **Added** |
 | **Code Readability** | Basic | Professional | **Enhanced** |
+| **Correctness for n=10000** | Overflows `int` | Uses `long` | **Fixed** |
 
 ### 🚀 **Optimization Techniques Applied**
 
@@ -38,8 +40,9 @@ for (int i = 1; i <= n; i++) {
 #### **2. Arithmetic Progression Formula**
 ```java
 // Ultimate optimization: O(1) time complexity
-public static int calculateArithmeticSum(int n) {
-    return (n * (n + 1) * (n + 2)) / 6;
+public static long calculateArithmeticSum(int n) {
+    // Uses reductions + exact multiplication to avoid long overflow when possible
+    // and throws if n is too large for 64-bit arithmetic.
 }
 ```
 
@@ -66,7 +69,7 @@ public static int calculateStreamSum(int n) {
 
 #### **Compilation Test:**
 ```bash
-javac OptimizedSum.java
+javac InefficientSum.java OptimizedSum.java
 java OptimizedSum
 ```
 
@@ -80,7 +83,7 @@ Optimized Method:  [result] (Time: [small number] ns)
 Arithmetic Method: [result] (Time: [very small] ns)
 Stream Method:     [result] (Time: [small number] ns)
 
-Performance Improvement: [X.XX]x faster
+Performance Improvement (vs arithmetic): [X.XX]x faster
 ✅ All methods produce identical results
 ```
 
@@ -88,7 +91,7 @@ Performance Improvement: [X.XX]x faster
 
 #### **1. Error Handling**
 - Added input validation
-- Overflow protection for large numbers
+- Overflow protection (throws if arithmetic formula can't fit in `long`)
 - Graceful error messages
 
 #### **2. Documentation**
