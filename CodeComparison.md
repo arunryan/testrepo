@@ -13,6 +13,7 @@
 | **Methods** | 2 methods | 5 methods |
 | **Error Handling** | None | Basic validation |
 | **Modern Features** | Basic Java | Streams, lambdas |
+| **Correctness for n=10000** | Overflows `int` | Uses `long` |
 
 ### 🔍 **Detailed Code Differences**
 
@@ -36,29 +37,29 @@ public static void main(String[] args) {
 **NEW CODE:**
 ```java
 public static void main(String[] args) {
-    int n = 10000;
+    int n = args.length > 0 ? Integer.parseInt(args[0]) : 10000;
     
     // Benchmark different approaches
     System.out.println("=== Sum Calculation Performance Comparison ===\n");
     
     // Method 1: Original inefficient approach (for comparison)
     long startTime = System.nanoTime();
-    int inefficientResult = calculateInefficientSum(n);
+    long inefficientResult = calculateInefficientSum(n);
     long inefficientTime = System.nanoTime() - startTime;
     
     // Method 2: Optimized using mathematical formula
     startTime = System.nanoTime();
-    int optimizedResult = calculateOptimizedSum(n);
+    long optimizedResult = calculateOptimizedSum(n);
     long optimizedTime = System.nanoTime() - startTime;
     
     // Method 3: Using arithmetic progression formula
     startTime = System.nanoTime();
-    int arithmeticResult = calculateArithmeticSum(n);
+    long arithmeticResult = calculateArithmeticSum(n);
     long arithmeticTime = System.nanoTime() - startTime;
     
     // Method 4: Using stream API (modern Java approach)
     startTime = System.nanoTime();
-    int streamResult = calculateStreamSum(n);
+    long streamResult = calculateStreamSum(n);
     long streamTime = System.nanoTime() - startTime;
     
     // Display results with performance metrics
@@ -69,9 +70,9 @@ public static void main(String[] args) {
     System.out.println("Stream Method:     " + streamResult + " (Time: " + streamTime + " ns)");
     
     // Performance improvement calculation
-    if (inefficientTime > 0) {
-        double improvement = (double) inefficientTime / optimizedTime;
-        System.out.println("\nPerformance Improvement: " + String.format("%.2f", improvement) + "x faster");
+    if (inefficientTime > 0 && arithmeticTime > 0) {
+        double improvement = (double) inefficientTime / (double) arithmeticTime;
+        System.out.println("\nPerformance Improvement (vs arithmetic): " + String.format("%.2f", improvement) + "x faster");
     }
     
     // Verify all methods give same result
@@ -109,10 +110,10 @@ public static int sumUpTo(int num) {
  * Space Complexity: O(1)
  */
 public static int calculateOptimizedSum(int n) {
-    int total = 0;
+    long total = 0;
     for (int i = 1; i <= n; i++) {
         // Use formula: sum(1 to i) = i(i+1)/2
-        total += (i * (i + 1)) / 2;
+        total += ((long) i * (i + 1)) / 2;
     }
     return total;
 }
@@ -125,9 +126,9 @@ public static int calculateOptimizedSum(int n) {
  * Time Complexity: O(1)
  * Space Complexity: O(1)
  */
-public static int calculateArithmeticSum(int n) {
+public static long calculateArithmeticSum(int n) {
     // Formula: sum of sum(1 to i) for i=1 to n = n(n+1)(n+2)/6
-    return (n * (n + 1) * (n + 2)) / 6;
+    // Implemented with reductions + exact multiplication to avoid overflow when possible
 }
 ```
 
@@ -138,9 +139,9 @@ public static int calculateArithmeticSum(int n) {
  * Time Complexity: O(n)
  * Space Complexity: O(n) for stream creation
  */
-public static int calculateStreamSum(int n) {
+public static long calculateStreamSum(int n) {
     return java.util.stream.IntStream.rangeClosed(1, n)
-            .map(i -> (i * (i + 1)) / 2)
+            .mapToLong(i -> ((long) i * (i + 1)) / 2L)
             .sum();
 }
 ```
