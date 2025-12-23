@@ -38,17 +38,18 @@ for (int i = 1; i <= n; i++) {
 #### **2. Arithmetic Progression Formula**
 ```java
 // Ultimate optimization: O(1) time complexity
-public static int calculateArithmeticSum(int n) {
-    return (n * (n + 1) * (n + 2)) / 6;
+public static long calculateArithmeticSum(int n) {
+    // Use long and reduce by 2 and 3 to avoid intermediate overflow
+    return (long) n * (n + 1L) * (n + 2L) / 6;
 }
 ```
 
 #### **3. Modern Java Streams**
 ```java
 // Functional programming approach
-public static int calculateStreamSum(int n) {
+public static long calculateStreamSum(int n) {
     return IntStream.rangeClosed(1, n)
-            .map(i -> (i * (i + 1)) / 2)
+            .mapToLong(i -> ((long) i * (i + 1)) / 2)
             .sum();
 }
 ```
@@ -88,7 +89,7 @@ Performance Improvement: [X.XX]x faster
 
 #### **1. Error Handling**
 - Added input validation
-- Overflow protection for large numbers
+- Overflow protection for large numbers (use `long`, and fail fast if result exceeds `long`)
 - Graceful error messages
 
 #### **2. Documentation**
