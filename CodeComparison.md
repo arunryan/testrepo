@@ -125,7 +125,7 @@ public static int calculateOptimizedSum(int n) {
  * Time Complexity: O(1)
  * Space Complexity: O(1)
  */
-public static int calculateArithmeticSum(int n) {
+public static long calculateArithmeticSum(int n) {
     // Formula: sum of sum(1 to i) for i=1 to n = n(n+1)(n+2)/6
     return (n * (n + 1) * (n + 2)) / 6;
 }
@@ -138,9 +138,9 @@ public static int calculateArithmeticSum(int n) {
  * Time Complexity: O(n)
  * Space Complexity: O(n) for stream creation
  */
-public static int calculateStreamSum(int n) {
+public static long calculateStreamSum(int n) {
     return java.util.stream.IntStream.rangeClosed(1, n)
-            .map(i -> (i * (i + 1)) / 2)
+            .mapToLong(i -> ((long) i * (i + 1)) / 2)
             .sum();
 }
 ```
